@@ -1,0 +1,10 @@
+.faded{
+    opacity: 0.15;
+    stroke: none;
+}
+
+.highlighted{
+    opacity: 1;
+    stroke: black;
+}
+  

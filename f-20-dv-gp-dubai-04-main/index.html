@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Economic Growth and Environmental Health</title>
+    
+    
+    <script src="libs/d3/d3.v7.min.js"></script>
+    <script src="libs/topojson/topojson-client.v3.min.js"></script>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+   <!-- Landing Page -->
+   <div id="homepage" class="homepage">
+    <div id="circleContainer" class="circle-container">
+        <div class="tooltip">Click to explore the data</div>
+        <div class="circle">
+            <img src="./styles/hero.png" alt="Earth" class="circle-img">
+            <div class="content-wrapper">
+                <h1 class="main-heading">Economic Growth and Environmental Health</h1>
+                <p class="sub-heading">Can countries grow without polluting the planet?</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Expanding Circle Animation Element -->
+<div id="expandingCircle" class="expanding-circle"></div>
+
+<!-- Back Button -->
+<button id="backButton" class="back-button">← Back to Home</button>
+
+<!-- Main Visualization Content -->
+<div id="visualizationContent" class="visualization-content">
+
+
+    <!------------------------------------- ----------------Combo Chart Section--------------------------------------------------------------------->
+    <div class="chart-section ">
+        
+        <div style="position: relative; ">
+            <div class = "horizontalContent" 
+            style="display: flex; 
+            flex-direction: row; 
+            position: sticky; width: 
+            relative 110%; 
+            top:0; 
+            scroll-snap-type: y mandatory;
+             scroll-behavior: smooth;  ">
+            <!-- chart -->
+                <div class="barchart-container" 
+                style="position:sticky; top:0; 
+                padding: 20px;
+                display: flex;
+                flex-direction: column; 
+                text-align: center;
+                height: fit-content; 
+                z-index: 2 ; " >
+
+                    <div class="chart-header"  style="width:200%; ">
+                    <h2 style="text-align: center;" >Global Economic Growth: Analysing GDP</h2>
+                    </div>
+                </div>
+                <div class="text-area" style="
+                width: 110%;
+                position: relative;
+                z-index: 1 ;
+                height: fit-content;
+                scroll-snap-align: start;">
+                    <div class="text-section" id="insight1">
+                        <div class="section-box"  style = "margin-top: 9%;">
+                            <!-- <div class="section-header">
+                                <h3>Insights Overview</h3>
+                            </div> -->
+                            <div class="section-description">
+                                <p style = "font-size: 20px;" >
+                                    Over the years, global GDP has shown consistent growth.
+                                     Understanding these trends helps us evaluate economic progress and
+                                      its broader impact on the environment.
+                                </p>
+                                <div id="combo-button"></div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="text-section" id="insight2">
+                        <div class="section-box">
+                            <!-- <div class="section-header">
+                                <h3>Economic Trends</h3>
+                            </div> -->
+                            <div class="section-description">
+                                <p  style = "font-size: 20px;">
+                                    Our analysis reveals a strong correlation of
+                                    <em>94.7%</em> between Global GDP growth and CO₂ emissions. 
+                                    This suggests a significant relationship — </p>
+                                    <p style = "font-size: 20px;">
+                                    Economic expansion is often accompanied by increased carbon emissions.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="text-section" id="insight3">
+                        <div class="section-box">
+                            <!-- <div class="section-header">
+                                <h3>Future Projections</h3>
+                            </div> -->
+                            <div class="section-description">
+                                <p style = "font-size: 20px;">
+                                    But drawing conclusions solely from global data can be misleading.
+                                     Economic and environmental patterns vary across countries, 
+                                     requiring a more nuanced, region-specific analysis.
+                                </p>
+                               
+                            </div>
+                        </div>
+                    </div>
+               </div>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- ----------------------------------------------QUESTION PAGE-------------------------------------------------------- -->
+
+    <div class="chart-section" style="
+    background-image: url('/styles/question.jpg');;
+    ">
+        <div class="background-overlay" style="position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6); /* Dark overlay with 60% opacity */
+        z-index: 1;"></div>
+
+        <div class="question-content" style="position: relative;
+            z-index: 2;">
+            
+            <h1 
+            class="big-question" 
+            style="font-size: 3rem;
+            align-items:center;
+            color: #dde2e7;
+            font-weight: 750;
+            margin-bottom: 30px;
+            line-height: 1.3;
+            width: relative 50%;
+            background: linear-gradient(45deg, #f1f3f5, #eaedf0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;">Does a Relationship Exist Between GDP and CO₂ Emissions?
+            </h1>
+            <p class="question-description" style="color: #e3e5e7;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            text-align: center;
+            line-height: 1.6;">
+                Let’s dive deeper into country-specific data to uncover patterns and exceptions.
+            </p>
+        </div>
+    </div>
+
+    <!--------------------------------------------------- Butterfly Section-------------------------------------------------- -->
+    <div class="chart-section" >
+        <div class="chart-header-but" style="width:realtive 100%; font-size: 20px; margin-bottom: 5%;">
+        <h2>Worlds Top Carbondioxide Emittors</h2>
+    </div>
+        <div class="butterfly-container" style="width: 92%; margin-bottom: 5%;">
+           
+            <!-- BUTTERFLY -->
+            <div id="butterfly" style="width:fit-content; ">
+                <!-- bar title -->
+                <div style="display: flex; justify-content: space-between; bottom: 0; position: relative; font-weight: bold;">
+                    <text class="but-labels"><em>Carbondioxide emission (excl. LUC) <br> in million tonnes</em></text>
+                    <text style="text-align: right;" class="but-labels"><em>GDP (intl.$ 2011 prices) <br> in billions dollars </em></text>
+                </div>
+                <!-- butterfly with label -->
+                <div class="butterfly-container">
+                    <div id="wingLeft"></div>
+                    <div id="countryLabels" style = "justify-content: center; align-items: center;"></div>
+                    <div id="wingRight"></div>
+                </div>
+            </div>
+            <div class = "butterfly-description highlighted-text" style="font-size: 25px; width :20%;" >
+            <p class = "butterfly-description highlighted-text" style="font-size: 25px; "> Lets look at the top 10 Emmittors are they also among the top Economies in the world!</p>
+            <p class = "highlighted-text butterfly-description"> Click on the bars to see more</p>
+            </div>
+            <!-- LINE CHART -->
+            <div id="linechart-container" class ="butterfly-container"></div>
+        </div>
+        <div class="text-area butterfly-text" style=" width: 92%">
+            <h3>Population and Emissions Comparison</h3>
+            <p>A clear pattern emerges when examining global carbon dioxide emissions—many of the world's top emitters are also among the highest GDP nations. According to the World Bank's 2018 classification, these nations fall into the high-income category.</p>
+               <p> Interestingly, some of these countries, including the United States, Japan, and Germany, have shown a recent decline in their emission trends. This suggests that economic strength may play a role not only in driving emissions but also in enabling efforts to curb them.
+                However, the long-term impact of these reductions remains to be seen.</p>
+        </div>
+        
+    </div>
+  <!-- ------------------------------------------------------BUBBLLEE WITH STACKED ----------------------------------------->
+  
+
+    <div class="chart-section" style="
+        height: 100vh;">
+        <div class="chart-header-but" style="width:realtive 100%; font-size: 20px; margin-bottom: 5%;">
+            <h2>Analyzing the Relationship Between Income Levels and CO₂ Emissions Across Countries </h2>
+        </div>
+            <div class="horizontal-content" style="display:flex; flex-direction: row;">
+                <div id="scatter-container" class="scatter-container"></div>
+
+               
+                <div class="text-area" style="flex: 1; padding: 20px;  height: 80%; display: flex; flex-direction: column; justify-content: center;">
+                    <p class="section-description" id="description">
+                      The World Bank Group classifies economies into four income groups: low, lower-middle, upper-middle, and high. 
+                         This raises an important question—are the world's largest economies also the highest carbon emitters? 
+                        This visualization provides strong evidence that countries with higher GDP tend to produce more emissions, and vice versa
+                    </p>
+        
+                    <div id="buttons-cont" style="display: flex; justify-content: space-evenly;">
+                        <button id="prevButton" onclick="updateScatter(-1)" style="display: none;">Previous</button>
+                        <button id="nextButton" onclick="updateScatter(1)">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       
+    <div class="chart-section">
+        <div class="chart-header-but" style="width:realtive 100%; font-size: 20px; ">
+            <h2>Visualization for Self Exploration of Income Based Carbon-Dioxide Emissions
+            </h2>
+        </div>
+
+        
+        <div class = "horizontalContent" style="display:flex; flex-direction: row;">
+            <!-- charts -->
+            <div >
+                <div id = "scatter" style="width: fit-content;"></div>
+                <div id="stackedbar" style=" margin-left: 10%; display: flex; flex-direction: column;  justify-items: center; align-items: center;  width: fit-content; "></div>
+            </div> 
+            <!-- text -->
+            
+        </div>
+    </div>
+
+            
+        
+  
+
+
+    <!------------------------------------------------------- Area Chart Section--------------------------------------------- -->
+    <!-- Area Chart Section -->
+    
+        <!--  Donut Chart-1850 -->
+        <div class="chart-section-l" style="height: 100vh;">
+
+<div class="horizontal-content" style="display:flex; flex-direction: row;">
+        <div class="chart-header-but" style="width:realtive 100%; font-size: 20px; ">
+            <h2>Shifting Sources of Carbon Dioxide Emissions
+            </h2>
+        </div>
+
+            <div class="donutchart1-container" style="flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 90%;
+           
+            border: 2px dashed #ccc;
+            margin-right: 20px;">
+            
+            </div>
+            <div class="text-container" style="flex: 1;
+            padding: 20px;
+            background-color: #f4f4f4;
+            height: 80%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;">
+                <h2 class="section-title">First Section Insights</h2>
+                <p class="section-description">
+                   <p>Let’s begin by looking at CO₂ emissions from the past. </p>
+                  <p>In 1850, land-use change accounted for 92.5% of total emissions, while the remaining portion came from coal.</p>
+
+                </p>
+
+            </div>
+        </div>
+        </div>
+
+        <!--  Donut Chart-2021 -->
+        
+        <div class="chart-section-2" style="width: 100%;
+        height: 100vh;">
+
+
+        <div class="chart-header-but" style="width:realtive 100%; font-size: 20px; ">
+            <h2>Shifting Sources of Carbon Dioxide Emissions
+            </h2>
+        </div>
+            <div class="donutchart2-container" style="flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80%;
+            
+            border: 2px dashed #ccc;
+            margin-right: 20px;">
+                
+            </div>
+            <div class="text-container" style="flex: 1;
+            padding: 20px;
+            background-color: #f4f4f4;
+            height: 80%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;">
+                <!-- <h2 class="section-title">Second Section Insights</h2> -->
+                <p class="section-description">
+                    <p>By 2021, CO₂ emissions from land-use change (LUC) had decreased to X%, while gas, oil, and coal contributed 84.6% of total emissions. This shift highlights a major change in emission sources over time.
+                    </p>
+                    <p>In the modern era, fossil fuels have become the dominant driver of carbon emissions, replacing land-use changes as the primary source. This transition underscores the increasing reliance on industrial energy consumption and its impact on global emissions.
+                    </p>
+                    </p>
+                </p>
+            </div>
+        </div>
+        <!-- Third Section: Stacked Area Chart Left, Text Right -->
+        <div class="chart-section-3" style="width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        scroll-snap-align: start;
+        padding: 20px;
+        background-color: rgb(220, 236, 248);
+        border-bottom: 1px solid #ddd;">
+        <div class="chart-header-but" style="width:realtive 100%; font-size: 20px; ">
+            <h2>Shifting Sources of Carbon Dioxide Emissions
+            </h2>
+        </div>
+            <div class="chart-container" style="flex: 1;
+            position: relative;
+          
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80%;
+           width: relative 80%;
+            border: 2px dashed #ccc;
+            margin-right: 20px;">
+            
+                
+            </div>
+            <div class="text-container" style="flex: 1;
+            height:50px;
+            padding: 20px;
+            background-color: #f4f4f4;
+            height: 80%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;">
+                <h2 class="section-title">Area Chart Insights</h2>
+                <p class="section-description">
+                   
+            </div>
+        </div>
+
+    <!----------------------------------------------------- Bubble Chart Section --------------------------------------------------------->
+    <div class="chart-section">
+        <div class="chart-header-but" style="width:realtive 100%; font-size: 20px; ">
+            <h2>Shifting Sources of Carbon Dioxide Emissions
+            </h2>
+        </div>
+
+        <div class="horizontalContent" style="display:flex; flex-direction: row;">
+            <!-- chart -->
+            <div class="container" id="bubbleBar" style="width: fit-content;">
+                <div id="bubble" style="width: fit-content;"></div>
+            </div>
+            <!-- text -->
+            <div class="text-area" style = "margin-top:6%; margin-left: 15%">
+                <!-- <h3>Multi-dimensional Performance</h3> -->
+                <p>
+                    The graph shows the relationship between Per Capita GDP (x-axis) and Per Capita Fossil Fuel Emissions (y-axis) for various countries in 2018. Here are the key features:
+                    insights
+                   <p>1. There's a general trend showing that countries with higher per capita GDP tend to have higher per capita fossil fuel emissions</p>
+                   <p>2. Most countries cluster in the lower-left corner (lower GDP and lower emissions)</p>
+                   <p> 3. While per capita metrics reveal emission patterns, most populated countries cluster in the lower-left corner. This suggests population size doesn't directly correlate with high emissions, but large populations can still contribute substantially to global environmental impact.</p>
+                   </p>
+                </div>
+            <div id="bar"></div>
+        </div>
+    </div>
+
+    <!----------------------------------------------------- Conclusion Section ----------------------------------------------------------->
+    <div class="chart-section conclusion-section">
+        <h2>Key Findings and Conclusions</h2>
+        <div class="text-area conclusion-text">
+            <h3>Summary of Analysis</h3>
+            <p>Our analysis demonstrates that economic growth and environmental health can coexist under certain conditions. The data reveals that several countries have managed to decouple economic growth from environmental degradation through technological innovation, policy interventions, and shifting to service-based economies.</p>
+            <p>The visualizations highlight important patterns:</p>
+            <ul>
+                <li>Developed economies tend to show improving efficiency in emissions per unit of GDP</li>
+                <li>Sectoral transitions play a key role in reducing environmental impact</li>
+                <li>Population growth creates complex challenges for sustainable development</li>
+                <li>Investment in renewable energy and clean technology correlates with reduced emissions while maintaining growth</li>
+            </ul>
+            <p>These findings suggest that with appropriate policies and technological advancement, countries can pursue economic growth without proportionally increasing their environmental footprint.</p>
+        </div>
+    </div>
+
+
+    <!----------------------------------------------------- Map Section --------------------------------------------------------------->
+    <div class="chart-section map-section" >
+    <div class = "chart-header-map" style = "font-size: 20px;">
+        <h2>Global Distribution</h2> </div>
+        <div id="subheading" style="font-size: 18px; font-weight: bold; margin-top: 10px;">
+            CO2 Emissions (including land use change) 
+        </div>
+        <div id="header" style = "margin-right:3%; margin-left:3%; width: 100%; display: flex; flex-direction: row; justify-content: space-evenly; align-items: center;">
+            
+        <!-- dropdown menu -->
+            
+                <select id="dataSelector" style = "height: 30px; margin-top: 2%; ">
+                    <option value="co2_including_luc">CO2 Emissions (including land use change)</option>
+                    <option value="emission">Emissions</option>
+                    <option value="population">Population</option>
+                    <option value="gdp">GDP</option>
+                </select>
+           
+        </div>
+
+        <div class="map-container"></div>
+        <!-- Map Text -->
+        
+    </div>
+
+    
+</div>
+
+
+
+    <script type="module" src="scripts/main.js" defer></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the circle click event
+            document.getElementById('circleContainer').addEventListener('click', function(e) {
+                // Get the circle position for the animation
+                const circle = document.querySelector('.circle');
+                const rect = circle.getBoundingClientRect();
+                const expandingCircle = document.getElementById('expandingCircle');
+                
+                // Position the expanding circle at the original circle's position
+                expandingCircle.style.top = (rect.top + rect.height/2) + 'px';
+                expandingCircle.style.left = (rect.left + rect.width/2) + 'px';
+                
+                // Start the expansion animation
+                expandingCircle.style.display = 'block';
+                setTimeout(function() {
+                    expandingCircle.classList.add('expand');
+                }, 10);
+                
+                // Hide the original homepage
+                document.getElementById('homepage').style.opacity = 0;
+                
+                // Show the charts after the animation completes
+                setTimeout(function() {
+                    document.getElementById('homepage').style.display = 'none';
+                    document.getElementById('visualizationContent').style.display = 'block';
+                    document.getElementById('backButton').style.display = 'block';
+                    
+                    // After a slight delay, scroll to the top to ensure proper viewing
+                    window.scrollTo(0, 0);
+                }, 900);
+            });
+            
+            // Initialize the back button event
+            document.getElementById('backButton').addEventListener('click', function() {
+                // Hide visualization content and back button
+                document.getElementById('visualizationContent').style.display = 'none';
+                document.getElementById('backButton').style.display = 'none';
+                
+                // Hide expanding circle with animation
+                const expandingCircle = document.getElementById('expandingCircle');
+                expandingCircle.classList.remove('expand');
+                
+                // Show homepage after a delay
+                setTimeout(function() {
+                    document.getElementById('homepage').style.display = 'flex';
+                    setTimeout(function() {
+                        document.getElementById('homepage').style.opacity = 1;
+                        expandingCircle.style.display = 'none';
+                    }, 50);
+                }, 300);
+            });
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+    const chartSections = document.querySelectorAll('.chart-section');
+    
+    // Add event listeners to each chart section
+    chartSections.forEach(section => {
+        // When mouse enters the section
+        section.addEventListener('mouseenter', function() {
+            this.classList.add('active');
+        });
+        
+        // When mouse leaves the section
+        section.addEventListener('mouseleave', function() {
+            this.classList.remove('active');
+        });
+    });
+});
+
+    </script>
+    
+    <pre id="output"></pre> 
+
+</body>
+</html>
+
+
+
+
+
+
+
+ <!-- INCOME BASED -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <!-- <div class="chart-section">
+        <h2>Sectoral Emissions</h2>
+
+        
+        <div class = "horizontalContent">
+            
+            <div style="border: solid blue;">
+                <div id = "scatter" style="width: fit-content;"></div>
+                <div id="stackedbar"></div>
+            </div> 
+            
+            <div class="text-area">
+                <h3>Sectoral Emissions Distribution</h3>
+                <p>The stacked bar chart shows the distribution of emissions across different sectors. This breakdown helps identify which economic activities contribute most significantly to environmental impact across various countries.</p>
+            </div>
+        </div>
+    </div> -->
